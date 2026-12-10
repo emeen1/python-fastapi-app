@@ -32,7 +32,7 @@ jobs:
           flake8 . --count --exit-zero --max-line-length=120 --statistics
 
       - name: Run tests
-        run: pytest -v
+        run: pytest -v -o addopts=""
 
   docker-build:
     name: Docker build (no push)
