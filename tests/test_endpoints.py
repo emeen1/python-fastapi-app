@@ -15,3 +15,15 @@ def test_health_ok():
     res = client.get("/health")
     assert res.status_code == 200
     assert res.json() == {"ok": True}
+
+
+
+from fastapi.testclient import TestClient  # noqa: E402
+from app.main import app  # noqa: E402
+
+client_root = TestClient(app)
+
+
+def test_root_message():
+    response = client_root.get("/")
+    assert response.json() == {"message": "Bonjour de Imane Nouam - version 2"}
